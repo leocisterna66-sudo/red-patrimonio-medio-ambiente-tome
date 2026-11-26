@@ -39,8 +39,10 @@ var MOLINO = { largo: 36, ancho: 14, altoPiso: 3.8, pisos: 4, cumbrera: 4.2, sue
 
 var LUGARES = [
   { id: 'patio',    nombre: 'Patio del molino',      x: 14,  z: 40,  mira: [0, 14, 0] },
-  { id: 'interior', nombre: 'Paradas de piedra',     x: 6, z: 4.2, mira: [-9, 7.3, -3.4] },
+  { id: 'interior', nombre: 'Paradas de piedra',     x: -0.5, z: 3.6, mira: [-12, 7.3, -3.4] },
+  { id: 'bodega',   nombre: 'Bodega de harina',      x: 16, z: 1.2,  mira: [3, 7.3, 1.2] },
   { id: 'estero',   nombre: 'Estero Collén',         x: -34, z: -33, mira: [0, 9, -12] },
+  { id: 'foto1896', nombre: 'Como en la foto de 1896', x: 86, z: -9, mira: [0, 13, 4] },
   { id: 'aereo',    nombre: 'Ferrocarril aéreo',     x: 46,  z: 13,  mira: [26, 15, 0] },
   { id: 'cerro',    nombre: 'Cerro La Pampa',        x: 131, z: 15,  mira: [0, 22, 0] },
   { id: 'muelle',   nombre: 'Bodegas y muelle',      x: 388, z: -6,  mira: [450, 6, 8] }
@@ -49,17 +51,21 @@ var LUGARES = [
 /* doc: lo que dicen las fuentes · sup: lo que el modelo supone */
 var FICHAS = [
   { x: 6, z: 26, r: 9, titulo: 'El edificio',
-    doc: 'Un vecino que llegó al barrio en 1945 lo recordaba como un edificio de ladrillo «gigantesco», de cuatro pisos, con numerosos ventanales. Funcionó desde 1847 y llegó a ocupar a 200 trabajadores.',
-    sup: 'Las medidas (36 × 14 m), el techo a dos aguas, la chimenea y el letrero pintado. No se conservan planos.',
-    fuente: 'BioBioChile, 2019 · R. Saavedra, Puerto del Tomé. Antología histórica' },
+    doc: 'La fotografía de 1896 lo muestra con muros claros, probablemente de ladrillo estucado con cal, rodeado de galpones en el fondo de una quebrada boscosa. Un vecino que llegó al barrio en 1945 lo recordaba como un edificio de ladrillo «gigantesco», de cuatro pisos, con numerosos ventanales. Funcionó desde 1847 y llegó a ocupar a 200 trabajadores.',
+    sup: 'Las medidas (36 × 14 m), la forma del techo y la chimenea. La foto es pequeña y lejana: no permite contar con certeza los pisos ni las ventanas. No se conservan planos.',
+    fuente: 'Museo Histórico Nacional, foto FB-3458 (1896) · BioBioChile, 2019 · R. Saavedra, Puerto del Tomé. Antología histórica' },
   { x: -18, z: 30, r: 9, titulo: 'Carretas y trigo',
     doc: 'En 1853 el pintor Otto Grashof describió el camino a California: carretas «incesantes» al margen del estero Collén, cargadas con el trigo de las haciendas. El molino tenía un granero.',
     sup: 'La ubicación del granero y el número de carretas.',
     fuente: 'O. Grashof, Diario de viaje, 1853 (en Antología histórica)' },
-  { x: 0, z: 1.8, r: 6.5, titulo: 'Las paradas de piedra',
+  { x: -6, z: 1.6, r: 6.5, titulo: 'Las paradas de piedra',
     doc: 'Hacia 1880 el molino tenía cuatro paradas de piedra, que el señor Aninat pensaba reemplazar por cilindros de acero, y molía 40.000 hectolitros de trigo al año. Los vecinos recordaban grandes embudos, ruedas con engranajes y cañerías por donde pasaban el trigo y la harina.',
     sup: 'La disposición de las máquinas dentro del primer piso.',
     fuente: 'Antología histórica · BioBioChile, 2019' },
+  { x: 12.5, z: 1.2, r: 6, titulo: 'La bodega de harina',
+    doc: 'Una fotografía de hacia 1920 muestra una sala de muros blanqueados, con arcos de medio punto, piso de baldosas, pilares y vigas de madera y una ampolleta colgando del cielo. Los sacos de harina se guardaban de pie, en largas filas, y hombres y niños los cargaban al hombro.',
+    sup: 'Que esta sala esté dentro del mismo edificio que las paradas de piedra: la foto podría corresponder a las bodegas del molino.',
+    fuente: 'Museo Histórico Nacional, foto PFB-737 (c. 1920)' },
   { x: 16, z: 22, r: 6, titulo: 'La bocina', accion: 'bocina',
     doc: 'Una bocina marcaba las horas de entrada y de salida. El molino llegó a producir 2.570 quintales de harina en un día. Cerró el 1 de enero de 1947, tras cerca de cien años de trabajo.',
     sup: 'El sonido de la bocina.',
@@ -69,8 +75,8 @@ var FICHAS = [
     sup: 'La casa de turbinas y el canal de madera que lleva el agua.',
     fuente: 'BioBioChile, 2019' },
   { x: 40, z: 9, r: 9, titulo: 'El ferrocarril aéreo',
-    doc: 'Instalado en junio de 1896, fue el primer ferrocarril aéreo del país. Sus carritos, grandes canastas de metal, se movían con la electricidad de una turbina de agua y de un locomóvil. Llevaban trigo y harina entre el molino y las bodegas del puerto.',
-    sup: 'Las torres de madera, su altura y la forma de las estaciones.',
+    doc: 'Instalado en junio de 1896, fue el primer ferrocarril aéreo del país. Sus carritos, grandes canastas de metal, se movían con la electricidad de una turbina de agua y de un locomóvil. Llevaban trigo y harina entre el molino y las bodegas del puerto. La foto de 1896 muestra una torre de madera en forma de pirámide trunca, con un travesaño arriba por donde pasan los cables, que suben por la ladera.',
+    sup: 'La altura y el número de torres, y la forma de las estaciones.',
     fuente: 'Museo Histórico Nacional, foto FB-3458 (1896) · BioBioChile, 2019' },
   { x: 134, z: 10, r: 13, titulo: 'Sobre el cerro La Pampa',
     doc: 'La línea partía del molino, cruzaba el cerro La Pampa y terminaba en el puerto de Tomé: cerca de 1.500 metros.',
@@ -108,7 +114,7 @@ function zEstero(x) { var d = Math.max(0, x - 20); return -24 - d * d * 0.004; }
 function lecho(x) { return Math.max(0.4, 5.2 - (x + 60) * 0.02); }
 function altura(x, z) {
   var cerro = 42 * Math.exp(-Math.pow((x - 190) / 85, 2) - Math.pow((z - 30) / 170, 2));
-  var lomas = 38 * ss(70, 210, z) + 34 * ss(25, 150, zEstero(x) - z) + 30 * ss(-90, -160, x);
+  var lomas = 50 * ss(66, 165, z) + 44 * ss(18, 100, zEstero(x) - z) + 34 * ss(-80, -150, x);
   var ruido = 1.5 * Math.sin(x * 0.05 + 1.3) * Math.cos(z * 0.043) + 0.8 * Math.sin(x * 0.11 + z * 0.09);
   var h = 6 + cerro + lomas + ruido;
   h = lerp(6, h, ss(45, 75, Math.hypot(x, z - 8)));
@@ -186,7 +192,7 @@ sol.shadow.camera.top = 75; sol.shadow.camera.bottom = -75;
 sol.shadow.camera.near = 1; sol.shadow.camera.far = 420;
 sol.shadow.bias = -0.0006; sol.shadow.normalBias = 0.35;
 escena.add(sol); escena.add(sol.target);
-var DIR_SOL = new T.Vector3(-112, 63, 141);   // coincide con el sol del cielo fotográfico
+var DIR_SOL = new T.Vector3(-112, 92, 141);   // coincide con el sol del cielo fotográfico
 
 /* --------------------------------------------------------------------------
    TEXTURAS DIBUJADAS
@@ -244,16 +250,6 @@ function texPasto() {
   }
   return textura(c);
 }
-function texLetrero() {
-  var c = lienzo2d(1024, 64), g = c.getContext('2d');
-  g.fillStyle = '#e4d8bb'; g.fillRect(0, 0, 1024, 64);
-  g.strokeStyle = '#3a2a20'; g.lineWidth = 3; g.strokeRect(5, 5, 1014, 54);
-  g.fillStyle = '#2e221b'; g.font = '600 40px Georgia, "Times New Roman", serif';
-  g.textAlign = 'center'; g.textBaseline = 'middle';
-  var txt = 'MOLINO  CALIFORNIA'.split('').join('  ');
-  g.fillText(txt, 512, 34);
-  return textura(c);
-}
 function texHumo() {
   var c = lienzo2d(64, 64), g = c.getContext('2d');
   var gr = g.createRadialGradient(32, 32, 2, 32, 32, 31);
@@ -272,7 +268,9 @@ function mat(nombre, mosaico, tinte, extra) {
 }
 var M = {
   ladrillo: mat('ladrillo', 2.0, [1.3, 1.0, 0.9]),
-  ladrilloClaro: mat('adobe', 2.4, [1.45, 1.2, 1.0]),
+  cal: mat('cal', 3.2, [1, 1, 1], { normalMap: foto('adobeN') }),
+  ladrilloClaro: mat('cal', 3.2, [0.8, 0.78, 0.74], { normalMap: foto('adobeN') }),
+  baldosa: mat('ladrillo', 1.4, [0.95, 0.82, 0.76], { envMapIntensity: 0.3 }),
   adobe: mat('adobe', 2.6, [1.8, 1.7, 1.55]),
   madera: mat('tablas', 2.0, [1.05, 1.0, 0.95]),
   maderaOsc: mat('tablas', 2.0, [0.55, 0.5, 0.46]),
@@ -485,13 +483,13 @@ var engranajes = [];
   var puertaW = 3.2, puertaH = 3.3;
 
   /* Muros (el frente, hacia +z, tiene el portón) */
-  caja(L, H + 2, e, M.ladrillo, 0, H / 2 - 1, -A / 2 + e / 2, 1.6, g);
-  caja(e, H + 2, A - 2 * e, M.ladrillo, -L / 2 + e / 2, H / 2 - 1, 0, 1.6, g);
-  caja(e, H + 2, A - 2 * e, M.ladrillo, L / 2 - e / 2, H / 2 - 1, 0, 1.6, g);
+  caja(L, H + 2, e, M.cal, 0, H / 2 - 1, -A / 2 + e / 2, 1.6, g);
+  caja(e, H + 2, A - 2 * e, M.cal, -L / 2 + e / 2, H / 2 - 1, 0, 1.6, g);
+  caja(e, H + 2, A - 2 * e, M.cal, L / 2 - e / 2, H / 2 - 1, 0, 1.6, g);
   var tramo = (L - puertaW) / 2;
-  caja(tramo, H + 2, e, M.ladrillo, -(puertaW + tramo) / 2, H / 2 - 1, A / 2 - e / 2, 1.6, g);
-  caja(tramo, H + 2, e, M.ladrillo, (puertaW + tramo) / 2, H / 2 - 1, A / 2 - e / 2, 1.6, g);
-  caja(puertaW, H - puertaH, e, M.ladrillo, 0, puertaH + (H - puertaH) / 2, A / 2 - e / 2, 1.6, g);
+  caja(tramo, H + 2, e, M.cal, -(puertaW + tramo) / 2, H / 2 - 1, A / 2 - e / 2, 1.6, g);
+  caja(tramo, H + 2, e, M.cal, (puertaW + tramo) / 2, H / 2 - 1, A / 2 - e / 2, 1.6, g);
+  caja(puertaW, H - puertaH, e, M.cal, 0, puertaH + (H - puertaH) / 2, A / 2 - e / 2, 1.6, g);
   choque(-L / 2, L / 2, -A / 2, -A / 2 + e);
   choque(-L / 2, -L / 2 + e, -A / 2, A / 2);
   choque(L / 2 - e, L / 2, -A / 2, A / 2);
@@ -510,7 +508,7 @@ var engranajes = [];
     caja(0.16, al, A + 0.3, M.ladrilloClaro, -L / 2 - 0.06, yy, 0, 0, g);
   }
   [[-1, -1], [-1, 1], [1, -1], [1, 1]].forEach(function (s) {
-    caja(0.95, H, 0.95, M.ladrillo, s[0] * (L / 2 - 0.3), H / 2, s[1] * (A / 2 - 0.3), 1.6, g);
+    caja(0.95, H, 0.95, M.cal, s[0] * (L / 2 - 0.3), H / 2, s[1] * (A / 2 - 0.3), 1.6, g);
   });
 
   /* Ventanales: 11 ejes por fachada larga, 4 por testero, en los cuatro pisos */
@@ -547,12 +545,10 @@ var engranajes = [];
   instanciar(new T.BoxGeometry(vw + 0.3, 0.12, 0.3), M.piedra, lista, -vh / 2 - 0.06, true);
   instanciar(new T.BoxGeometry(vw + 0.3, 0.24, 0.14), M.ladrilloClaro, lista, vh / 2 + 0.12, false);
 
-  /* Letrero pintado (supuesto) */
-  plano(21, 1.15, new T.MeshStandardMaterial({ map: texLetrero() }), 0, 2 * MOLINO.altoPiso + 3.05 + 0.92, A / 2 + 0.04, 0, g);
 
   /* Techo */
   var gt = new T.Group(); gt.position.y = H; g.add(gt);
-  techo(L, A, MOLINO.cumbrera, 0.8, M.calamina, M.ladrillo, 1.6, gt);
+  techo(L, A, MOLINO.cumbrera, 0.8, M.calamina, M.cal, 1.6, gt);
 
   /* Chimenea de la caldera (supuesta) y su casa de máquinas */
   var chx = -L / 2 - 6, chz = -3;
@@ -564,16 +560,16 @@ var engranajes = [];
 
   /* ---------- Interior del primer piso ---------- */
   var yi = 0.06;
-  var piso = caja(L - 2 * e, 0.12, A - 2 * e, M.pisoInt, 0, yi, 0, 1.3, g); piso.castShadow = false;
+  var piso = caja(L - 2 * e, 0.12, A - 2 * e, M.baldosa, 0, yi, 0, 1.3, g); piso.castShadow = false;
   var cielo = caja(L - 2 * e, 0.25, A - 2 * e, M.pisoInt, 0, MOLINO.altoPiso, 0, 2.4, g); cielo.castShadow = false;
   for (var b = 0; b < 12; b++) caja(0.25, 0.3, A - 2 * e, M.maderaOsc, -16.5 + b * 3, MOLINO.altoPiso - 0.27, 0, 0, g);
   for (var c2 = 0; c2 < 6; c2++) [-0.4, 4.2].forEach(function (zc) {
-    if (Math.abs(-15.5 + c2 * 6.2) > 0.1) caja(0.32, MOLINO.altoPiso, 0.32, M.maderaOsc, -15.5 + c2 * 6.2, MOLINO.altoPiso / 2, zc, 0, g);
+    if (Math.abs(-15.5 + c2 * 6.2 - 3) > 0.5) caja(0.32, MOLINO.altoPiso, 0.32, M.maderaOsc, -15.5 + c2 * 6.2, MOLINO.altoPiso / 2, zc, 0, g);
   });
 
   /* Cuatro paradas de piedra (documentadas) con sus tolvas y cañerías */
   var gPiedra = new T.CylinderGeometry(0.85, 0.85, 0.3, 20);
-  [-12.4, -6.2, 6.2, 12.4].forEach(function (px) {
+  [-14.5, -10.5, -6.5, -2.5].forEach(function (px) {
     caja(3.2, 0.9, 3, M.madera, px, 0.57, -3.4, 1.2, g);
     cilindro(1.05, 1.05, 0.65, M.maderaOsc, px, 1.35, -3.4, 14, g);
     var muela = new T.Mesh(gPiedra, M.piedra); muela.position.set(px, 1.82, -3.4); g.add(muela);
@@ -598,16 +594,55 @@ var engranajes = [];
     for (var r2 = 0; r2 < 3; r2++) { var ra = caja(0.07, 1.4, 0.07, M.fierro, 0, 0, 0, 0, rueda); ra.rotation.x = r2 * Math.PI / 3; ra.castShadow = false; }
     engranajes.push({ m: rueda, eje: 'x', v: 0.9 });
   });
-  var eje = cilindro(0.09, 0.09, L - 3, M.fierro, 0, 0.95, -5.5, 8, g); eje.rotation.z = Math.PI / 2;
+  var eje = cilindro(0.09, 0.09, 19, M.fierro, -7.5, 0.95, -5.5, 8, g); eje.rotation.z = Math.PI / 2;
   engranajes.push({ m: eje, eje: 'x', v: 0.9 });
   choque(-L / 2, L / 2, -A / 2, -4.9);
 
   pila(-9, y0 + yi + 0.06, 4.3, 4, 3, 4, 0.1);
-  pila(8.5, y0 + yi + 0.06, 4.6, 3, 3, 3, -0.15);
-  pila(14.5, y0 + yi + 0.06, 1.5, 2, 4, 5, 1.5);
-  choque(-11, -7, 3.3, 5.4); choque(7, 10, 3.6, 5.6); choque(13.6, 15.4, -0.2, 3.2);
+  choque(-11, -7, 3.3, 5.4);
 
-  [-11, 0, 11].forEach(function (lx) {
+  /* Muro con dos arcos de medio punto entre la sala de paradas y la bodega (foto c. 1920) */
+  (function () {
+    var hw = A / 2 - e, alto = MOLINO.altoPiso, ra = 1.2, arcos = [-1.0, 3.4], forma = new T.Shape();
+    forma.moveTo(-hw, 0); forma.lineTo(hw, 0); forma.lineTo(hw, alto); forma.lineTo(-hw, alto); forma.lineTo(-hw, 0);
+    arcos.forEach(function (zc) {
+      var h = new T.Path();
+      h.moveTo(zc - ra, 0.06); h.lineTo(zc + ra, 0.06); h.lineTo(zc + ra, 1.9);
+      h.absarc(zc, 1.9, ra, 0, Math.PI, false); h.lineTo(zc - ra, 0.06);
+      forma.holes.push(h);
+    });
+    var geo = new T.ExtrudeGeometry(forma, { depth: 0.5, bevelEnabled: false, curveSegments: 14 });
+    geo.rotateY(-Math.PI / 2);
+    var uv = geo.attributes.uv, ms = M.cal.userData.mosaico;
+    for (var k = 0; k < uv.count; k++) uv.setXY(k, uv.getX(k) / ms, uv.getY(k) / ms);
+    var muro = new T.Mesh(geo, M.cal); muro.position.set(3.25, yi, 0); muro.castShadow = true; muro.receiveShadow = true; g.add(muro);
+    var bordes = [-hw];
+    arcos.forEach(function (zc) { bordes.push(zc - ra, zc + ra); });
+    bordes.push(hw);
+    for (var b = 0; b < bordes.length; b += 2) choque(2.75, 3.25, bordes[b], bordes[b + 1]);
+  })();
+
+  /* Sacos de pie en largas filas, como en la foto de la bodega */
+  var gSacoPie = new T.CapsuleGeometry(0.25, 0.6, 4, 10);
+  var pie = [];
+  function fila(x0, x1, z0, filas) {
+    for (var f = 0; f < filas; f++) for (var x = x0; x <= x1; x += 0.52) pie.push([x + (f % 2) * 0.26, z0 + f * 0.5]);
+    choque(x0 - 0.3, x1 + 0.6, Math.min(z0, z0 + (filas - 1) * 0.5) - 0.3, Math.max(z0, z0 + (filas - 1) * 0.5) + 0.3);
+  }
+  fila(5.2, 16.4, -6.0, 3);
+  fila(9.6, 16.4, 4.8, 3);
+  fila(16.2, 16.6, -2.6, 1);
+  var sp = new T.InstancedMesh(gSacoPie, M.saco, pie.length);
+  pie.forEach(function (q, n) {
+    _e.set((rnd() - 0.5) * 0.08, rnd() * 6.283, (rnd() - 0.5) * 0.08); _q.setFromEuler(_e);
+    _m4.compose(_v.set(q[0], yi + 0.6, q[1]), _q, _s.set(1, 1, 0.82));
+    sp.setMatrixAt(n, _m4);
+  });
+  sp.castShadow = true; sp.receiveShadow = true; g.add(sp);
+  pila(6.6, y0 + yi + 0.06, 4.9, 3, 3, 3, 0);
+  choque(5.2, 8, 3.9, 5.9);
+
+  [-12, -3, 7.5, 14].forEach(function (lx) {
     var luz = new T.PointLight(0xffc27a, 26, 17, 2); luz.position.set(lx, 3.1, 0.6); g.add(luz);
     var foco = new T.Mesh(new T.SphereGeometry(0.05, 8, 6), new T.MeshBasicMaterial({ color: 0xffc98a }));
     foco.position.copy(luz.position); g.add(foco);
@@ -697,7 +732,7 @@ carreta(-84, 38.5, -0.03, true);
 var gCabeza = new T.SphereGeometry(0.115, 12, 10), gAla = new T.CylinderGeometry(0.29, 0.31, 0.025, 14), gCopa = new T.CylinderGeometry(0.11, 0.13, 0.13, 10);
 var gPierna = new T.CapsuleGeometry(0.075, 0.68, 3, 8), gTorso = new T.CapsuleGeometry(0.17, 0.36, 4, 12), gBrazo = new T.CapsuleGeometry(0.052, 0.5, 3, 8);
 var matPiel = new T.MeshStandardMaterial({ color: 0xb08460, roughness: 0.8 }), matPaja = new T.MeshStandardMaterial({ color: 0xcdb884, roughness: 1 });
-var ROPAS = [0x5a5347, 0x6b5d4a, 0x4c4f58, 0x7a6a52, 0x8c8271, 0x9a927f].map(function (c) { return new T.MeshStandardMaterial({ color: c, roughness: 1 }); });
+var ROPAS = [0x5a5347, 0x6b5d4a, 0x4c4f58, 0x7a6a52, 0x8c8271, 0x9a927f, 0xd8d1c2, 0xcbc3b0].map(function (c) { return new T.MeshStandardMaterial({ color: c, roughness: 1 }); });
 function persona(x, z, ry, conSaco, escala) {
   var g = new T.Group(), e = escala || 1;
   g.position.set(x, suelo(x, z), z); g.rotation.y = ry; g.scale.setScalar(e); escena.add(g);
@@ -717,7 +752,7 @@ function persona(x, z, ry, conSaco, escala) {
 }
 persona(1.2, 10.5, 0.2, true); persona(-1.5, 15, 3.0, true); persona(-6, 21, 2.6, true, 0.78);
 persona(-9, 26, -1.2, false); persona(-25, 31, 1.7, false); persona(20, 24, -2.2, false);
-persona(4.5, 1.2, -1.9, false); persona(-4.5, -0.8, 2.3, true); persona(10, -0.5, 1.2, false, 0.8);
+persona(-8.5, 0.6, -1.9, false); persona(-4.5, -0.8, 2.3, true); persona(10, -0.5, 1.6, true); persona(13.4, 3.1, -1.4, true, 0.8); persona(7.5, -3.6, 0.3, true);
 persona(31, 6, -0.6, true); persona(-3, -21.5, 0.4, false);
 persona(378, 6, 1.6, true); persona(386, -2, -1.5, true, 0.8); persona(404, 1.2, 1.5, true); persona(441, -1.4, -1.6, false);
 persona(371, -12, 0.3, false); persona(458, 1.5, 0.9, false);
@@ -750,19 +785,34 @@ var carros = [];
     escena.add(new T.Line(new T.BufferGeometry().setFromPoints(pts), matCable));
   });
   /* torres de madera */
+  /* viga de sección cuadrada entre dos puntos */
+  var _a = new T.Vector3(), _b = new T.Vector3(), _d = new T.Vector3(), ARRIBA = new T.Vector3(0, 1, 0);
+  function viga(a, b, grosor, padre) {
+    _a.fromArray(a); _b.fromArray(b); _d.subVectors(_b, _a);
+    var l = _d.length(), m = caja(grosor, l, grosor, M.maderaOsc, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2, 0, padre);
+    m.quaternion.setFromUnitVectors(ARRIBA, _d.normalize());
+    return m;
+  }
   NODOS.forEach(function (n, i) {
     if (i === 0 || i === NODOS.length - 1) return;
     var base = altura(n.x, 0), h = n.y - base + 0.5, g = new T.Group();
-    g.position.set(n.x, base, 0); escena.add(g);
-    [-1, 1].forEach(function (s) {
-      var p = caja(0.3, h + 1.2, 0.3, M.maderaOsc, 0, h / 2 - 0.5, s * 2.0, 0, g); p.rotation.x = s * 0.17;
-      var p2 = caja(0.22, h + 1, 0.22, M.maderaOsc, s * 1.4, h / 2 - 0.5, 0, 0, g); p2.rotation.z = -s * 0.15;
-    });
-    caja(0.26, 0.26, 4.4, M.maderaOsc, 0, h, 0, 0, g);
-    caja(0.16, 0.16, 3.4, M.maderaOsc, 0, h * 0.5, 0, 0, g);
-    var x1 = caja(0.12, 0.12, 3.9, M.maderaOsc, 0, h * 0.75, 0, 0, g); x1.rotation.x = 0.62;
-    var x2 = caja(0.12, 0.12, 3.9, M.maderaOsc, 0, h * 0.75, 0, 0, g); x2.rotation.x = -0.62;
-    choque(n.x - 1.6, n.x + 1.6, -2.6, 2.6);
+    g.position.set(n.x, base - 0.6, 0); escena.add(g);
+    h += 0.6;
+    var bx = 1.6 + h * 0.12, bz = 1.5 + h * 0.11, tx = 0.45, tz = 0.55;
+    function p(sx, sz, f) { return [sx * lerp(bx, tx, f), h * f, sz * lerp(bz, tz, f)]; }
+    [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(function (c) { viga(p(c[0], c[1], 0), p(c[0], c[1], 1), 0.3, g); });
+    var niveles = Math.max(2, Math.round(h / 3.2));
+    for (var k = 1; k <= niveles; k++) {
+      var f0 = (k - 1) / niveles, f1 = k / niveles;
+      [[-1, -1, 1, -1], [1, -1, 1, 1], [1, 1, -1, 1], [-1, 1, -1, -1]].forEach(function (q) {
+        viga(p(q[0], q[1], f1), p(q[2], q[3], f1), 0.16, g);
+        viga(p(q[0], q[1], f0), p(q[2], q[3], f1), 0.11, g);
+        viga(p(q[2], q[3], f0), p(q[0], q[1], f1), 0.11, g);
+      });
+    }
+    caja(0.32, 0.32, 3.8, M.maderaOsc, 0, h + 0.16, 0, 0, g);
+    [-1.3, 1.3].forEach(function (z) { caja(0.5, 0.18, 0.22, M.fierro, 0, h + 0.4, z, 0, g); });
+    choque(n.x - bx - 0.2, n.x + bx + 0.2, -bz - 0.2, bz + 0.2);
   });
   /* estaciones */
   function estacion(x, base, yPlat, largo) {
@@ -902,10 +952,10 @@ function copa(n, rx, ry, rz, tam, r) {
   return g;
 }
 (function () {
-  var N = 620, r = azar(42);
+  var N = esTactil ? 900 : 1700, r = azar(42);
   var matHojas = new T.MeshStandardMaterial({ map: texHojas(), alphaTest: 0.5, vertexColors: true, roughness: 0.9 });
   var troncos = new T.InstancedMesh(new T.CylinderGeometry(0.13, 0.25, 1, 7), M.maderaOsc, N);
-  var robles = new T.InstancedMesh(copa(esTactil ? 60 : 95, 1, 0.85, 1, 0.36, r), matHojas, N);
+  var robles = new T.InstancedMesh(copa(esTactil ? 40 : 64, 1, 0.85, 1, 0.42, r), matHojas, N);
   var sauces = new T.InstancedMesh(copa(esTactil ? 60 : 95, 1.15, 0.7, 1.15, 0.38, r), matHojas, 80);
   var alamos = new T.InstancedMesh(copa(esTactil ? 50 : 80, 0.25, 1, 0.25, 0.13, r), matHojas, 160);
   var nt = 0, nr = 0, ns = 0, na = 0, col = new T.Color();
@@ -938,11 +988,12 @@ function copa(n, rx, ry, rz, tam, r) {
   for (var xa = -165; xa < -76; xa += 7) arbol(xa, 44 + r(), 'alamo');
   for (var za = 62; za < 86; za += 6) arbol(64 + r() * 2, za, 'alamo');
   var guarda = 0;
-  while (nt < N - 4 && guarda++ < 6000) {
-    var px = -168 + r() * 500, pz = -228 + r() * 456;
+  while (nt < N - 4 && guarda++ < 30000) {
+    var cerca = r() < 0.6, px = cerca ? -120 + r() * 300 : -168 + r() * 500, pz = cerca ? -150 + r() * 300 : -228 + r() * 456;
     if (Math.hypot(px, pz - 8) < 62) continue;
     if (px > 318) continue;
     if (Math.abs(pz) < 9 && px > 15) continue;
+    if (px > 55 && px < 150 && Math.abs(pz) < 24) continue;   // franja despejada bajo el andarivel
     if (Math.abs(pz - zEstero(px)) < 12) continue;
     if (pz > 30 && pz < 70 && px < 70 && px > -125) continue;
     var hh = altura(px, pz), dens = ss(8, 30, hh);

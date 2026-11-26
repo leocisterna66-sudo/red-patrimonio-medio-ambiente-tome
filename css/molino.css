@@ -288,7 +288,9 @@ button { font-family: inherit; cursor: pointer; }
 
   .ficha, .ayuda { left: 1rem; right: auto; width: 24rem; max-height: calc(100dvh - var(--alto-barra) - 110px); }
   .ayuda { left: auto; right: 1rem; width: 26rem; }
-  .lugares__fila { justify-content: center; padding: 0 1rem; }
+  .lugares__fila { padding: 0 1rem; }
+  .lugares__boton:first-child { margin-left: auto; }
+  .lugares__boton:last-child { margin-right: auto; }
 }
 
 /* ==========================================================================

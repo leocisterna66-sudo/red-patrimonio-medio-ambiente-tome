@@ -220,6 +220,18 @@ button { font-family: inherit; cursor: pointer; }
   color: var(--verde-medio);
 }
 
+.calidad { display: flex; gap: .35rem; }
+.calidad__boton {
+  flex: 1 1 0; min-height: 44px;
+  background: transparent; color: var(--verde-profundo);
+  border: 1px solid var(--verde-medio); border-radius: var(--radio);
+  font-family: var(--fuente-ui); font-size: .95rem; letter-spacing: .08em; text-transform: uppercase;
+}
+.calidad__boton:hover { background: var(--papel-alt); }
+.calidad__boton[aria-pressed="true"] { background: var(--verde-profundo); color: var(--papel); }
+.calidad__boton:disabled { opacity: .4; cursor: not-allowed; }
+.calidad__nota { margin: .5rem 0 0; font-size: .86rem; color: var(--tinta-suave); }
+
 /* ---------- Lugares ---------- */
 .lugares {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 5;

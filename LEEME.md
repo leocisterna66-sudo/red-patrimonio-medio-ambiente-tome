@@ -26,7 +26,13 @@ dependiente de la Dirección de Educación de la Ilustre Municipalidad de Tomé.
 `molino-california.html` es un recorrido en tres dimensiones por una
 reconstrucción **aproximada** del Molino California hacia 1900. Se abre desde
 la sección Recursos. Funciona en computador, tablet y celular, y no necesita
-conexión: la librería gráfica (three.js) va incluida en `js/vendor/`.
+conexión: la librería gráfica (three.js r160, con sus efectos de imagen) va
+incluida en `js/vendor/three-molino.min.js`.
+
+El botón Ayuda tiene un selector de calidad de imagen. Alta agrega sombras de
+contacto, brillo de luces, corrección de color y grano de película; Media deja
+los efectos livianos; Baja los quita. Si el equipo se pone lento, el recorrido
+baja la calidad solo, salvo que la persona haya elegido una.
 
 Las texturas fotográficas de los materiales (ladrillo, madera, calamina, tejas,
 pasto, tierra) y el cielo provienen de Poly Haven, de dominio público (CC0), y

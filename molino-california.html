@@ -99,6 +99,13 @@
     <li><strong>Aros dorados:</strong> al acercarse se abre una ficha con lo que se sabe del lugar.</li>
     <li><strong>Vista de época:</strong> muestra la escena como una fotografía antigua.</li>
   </ul>
+  <h3 class="ayuda__subtitulo" id="tituloCalidad">Calidad de imagen</h3>
+  <div class="calidad" role="group" aria-labelledby="tituloCalidad">
+    <button type="button" class="calidad__boton" data-calidad="alta" aria-pressed="false">Alta</button>
+    <button type="button" class="calidad__boton" data-calidad="media" aria-pressed="false">Media</button>
+    <button type="button" class="calidad__boton" data-calidad="baja" aria-pressed="false">Baja</button>
+  </div>
+  <p class="calidad__nota">Alta agrega sombras de contacto y efectos de luz. Si el recorrido se mueve lento, elija Media o Baja.</p>
   <h3 class="ayuda__subtitulo">Fuentes</h3>
   <ul class="ayuda__fuentes">
     <li>Museo Histórico Nacional, Fotografía Patrimonial: «Molino California», 1896 (FB-3458) y 1920 (PFB-737).</li>
@@ -132,7 +139,7 @@
   </div>
 </noscript>
 
-<script src="js/vendor/three.min.js"></script>
+<script src="js/vendor/three-molino.min.js"></script>
 <script src="js/molino-texturas.js"></script>
 <script src="js/molino3d.js"></script>
 </body>

@@ -186,7 +186,7 @@ function foto(nombre, esColor) {
 escena.add(new T.HemisphereLight(0xcfdbe6, 0x8a7350, 0.3));
 var sol = new T.DirectionalLight(0xffe4bd, 3.6);
 sol.castShadow = true;
-sol.shadow.mapSize.set(esTactil ? 1024 : 2048, esTactil ? 1024 : 2048);
+sol.shadow.mapSize.set(esTactil ? 1024 : 4096, esTactil ? 1024 : 4096);
 sol.shadow.camera.left = -75; sol.shadow.camera.right = 75;
 sol.shadow.camera.top = 75; sol.shadow.camera.bottom = -75;
 sol.shadow.camera.near = 1; sol.shadow.camera.far = 420;
@@ -269,6 +269,8 @@ function mat(nombre, mosaico, tinte, extra) {
 var M = {
   ladrillo: mat('ladrillo', 2.0, [1.3, 1.0, 0.9]),
   cal: mat('cal', 3.2, [1, 1, 1], { normalMap: foto('adobeN') }),
+  zocalo: mat('cal', 1.8, [0.6, 0.58, 0.54], { normalMap: foto('ladrilloN') }),
+  marco: new T.MeshStandardMaterial({ color: 0x4a4038, roughness: 0.7 }),
   ladrilloClaro: mat('cal', 3.2, [0.8, 0.78, 0.74], { normalMap: foto('adobeN') }),
   baldosa: mat('ladrillo', 1.4, [0.95, 0.82, 0.76], { envMapIntensity: 0.3 }),
   adobe: mat('adobe', 2.6, [1.8, 1.7, 1.55]),
@@ -544,6 +546,35 @@ var engranajes = [];
   instanciar(new T.PlaneGeometry(vw, vh), M.ventanaInt, listaInt);
   instanciar(new T.BoxGeometry(vw + 0.3, 0.12, 0.3), M.piedra, lista, -vh / 2 - 0.06, true);
   instanciar(new T.BoxGeometry(vw + 0.3, 0.24, 0.14), M.ladrilloClaro, lista, vh / 2 + 0.12, false);
+
+  /* Jambas en relieve y marco de madera de cada ventana: dan profundidad y sombras a la fachada */
+  function marcos(geo, mat, dx, dy, dn, sombra) {
+    var im = new T.InstancedMesh(geo, mat, lista.length);
+    lista.forEach(function (it, n) {
+      var r = it[3], c = Math.cos(r), sn = Math.sin(r);
+      _e.set(0, r, 0); _q.setFromEuler(_e);
+      _m4.compose(_v.set(it[0] + c * dx + sn * dn, it[1] + dy, it[2] - sn * dx + c * dn), _q, _s.set(1, 1, 1));
+      im.setMatrixAt(n, _m4);
+    });
+    im.castShadow = sombra; im.receiveShadow = true; g.add(im);
+  }
+  var gJamba = new T.BoxGeometry(0.16, vh + 0.1, 0.16), gTravesano = new T.BoxGeometry(vw, 0.07, 0.05), gParante = new T.BoxGeometry(0.06, vh, 0.05);
+  marcos(gJamba, M.ladrilloClaro, -(vw / 2 + 0.08), 0, 0.06, true);
+  marcos(gJamba, M.ladrilloClaro, vw / 2 + 0.08, 0, 0.06, true);
+  marcos(new T.BoxGeometry(vw + 0.08, 0.08, 0.06), M.marco, 0, vh / 2 - 0.04, 0.03, false);
+  marcos(new T.BoxGeometry(vw + 0.08, 0.08, 0.06), M.marco, 0, -vh / 2 + 0.04, 0.03, false);
+  marcos(gParante, M.marco, -vw / 2 + 0.03, 0, 0.03, false);
+  marcos(gParante, M.marco, vw / 2 - 0.03, 0, 0.03, false);
+  marcos(gTravesano, M.marco, 0, vh / 6, 0.035, false);
+  marcos(gTravesano, M.marco, 0, -vh / 6, 0.035, false);
+
+  /* Zócalo de piedra al pie de los muros */
+  var zh = 0.95, zt = 0.1;
+  caja(L + 2 * zt, zh, zt, M.zocalo, 0, zh / 2 - 0.3, -A / 2 - zt / 2, 0, g);
+  caja(zt, zh, A, M.zocalo, -L / 2 - zt / 2, zh / 2 - 0.3, 0, 0, g);
+  caja(zt, zh, A, M.zocalo, L / 2 + zt / 2, zh / 2 - 0.3, 0, 0, g);
+  caja((L - puertaW) / 2 + zt, zh, zt, M.zocalo, -(puertaW + (L - puertaW) / 2 + zt) / 2, zh / 2 - 0.3, A / 2 + zt / 2, 0, g);
+  caja((L - puertaW) / 2 + zt, zh, zt, M.zocalo, (puertaW + (L - puertaW) / 2 + zt) / 2, zh / 2 - 0.3, A / 2 + zt / 2, 0, g);
 
 
   /* Techo */
@@ -1002,6 +1033,7 @@ function copa(n, rx, ry, rz, tam, r) {
   }
   troncos.count = nt; robles.count = nr; sauces.count = ns; alamos.count = na;
   [troncos, robles, sauces, alamos].forEach(function (m) { m.castShadow = true; m.receiveShadow = true; escena.add(m); });
+  [robles, sauces, alamos].forEach(function (m) { m.userData.sinAO = true; });
 })();
 
 (function () {
@@ -1035,7 +1067,7 @@ function copa(n, rx, ry, rz, tam, r) {
     matas.setMatrixAt(n, _m4);
     matas.setColorAt(n++, col.copy(cb.tinte).multiplyScalar(0.95 + r() * 0.4));
   }
-  matas.count = n; matas.receiveShadow = true;
+  matas.count = n; matas.receiveShadow = true; matas.userData.sinAO = true;
   escena.add(matas);
 })();
 
@@ -1046,8 +1078,8 @@ var aros = [];
 (function () {
   var g = new T.TorusGeometry(0.42, 0.035, 6, 28), mat = new T.MeshBasicMaterial({ color: 0xd9b25c, transparent: true, opacity: 0.9 });
   FICHAS.forEach(function (f) {
-    var a = new T.Mesh(g, mat); a.position.set(f.x, suelo(f.x, f.z) + 1.25, f.z); escena.add(a); aros.push(a);
-    var p = new T.Mesh(new T.CylinderGeometry(0.02, 0.02, 0.85, 5), mat); p.position.set(f.x, suelo(f.x, f.z) + 0.42, f.z); escena.add(p);
+    var a = new T.Mesh(g, mat); a.position.set(f.x, suelo(f.x, f.z) + 1.25, f.z); a.userData.sinAO = true; escena.add(a); aros.push(a);
+    var p = new T.Mesh(new T.CylinderGeometry(0.02, 0.02, 0.85, 5), mat); p.position.set(f.x, suelo(f.x, f.z) + 0.42, f.z); p.userData.sinAO = true; escena.add(p);
   });
 })();
 
@@ -1254,14 +1286,115 @@ $('botonAyuda').addEventListener('click', function () {
 $('ayudaCerrar').addEventListener('click', function () { $('ayuda').hidden = true; $('botonAyuda').setAttribute('aria-expanded', 'false'); });
 
 /* --------------------------------------------------------------------------
-   BUCLE
+   IMAGEN: CALIDAD Y EFECTOS FOTOGRÁFICOS
+   Alta: oclusión ambiental (sombras de contacto), brillo de luces, gradación de color y grano.
+   Media: brillo, gradación y grano. Baja: sin efectos, para equipos modestos.
    -------------------------------------------------------------------------- */
+var GRADACION = {
+  uniforms: { tDiffuse: { value: null }, uTiempo: { value: 0 }, uRes: { value: new T.Vector2(1, 1) }, uGrano: { value: 0.035 } },
+  vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+  fragmentShader: [
+    'uniform sampler2D tDiffuse; uniform float uTiempo; uniform vec2 uRes; uniform float uGrano; varying vec2 vUv;',
+    'float azar(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }',
+    'void main() {',
+    '  vec2 d = vUv - 0.5;',
+    /* leve separación cromática en los bordes, como un lente antiguo */
+    '  float ab = dot(d, d) * 0.0035;',
+    '  vec3 c = vec3(texture2D(tDiffuse, vUv + d * ab).r, texture2D(tDiffuse, vUv).g, texture2D(tDiffuse, vUv - d * ab).b);',
+    /* curva en S suave, sombras algo más frías y luces más cálidas, saturación contenida */
+    '  float l = dot(c, vec3(0.2126, 0.7152, 0.0722));',
+    '  c = mix(vec3(l), c, 0.9);',
+    '  c = c + (c - c * c) * 0.18 - (c * (1.0 - c)) * (0.5 - l) * 0.16;',
+    '  c *= mix(vec3(0.96, 0.98, 1.03), vec3(1.04, 1.0, 0.93), smoothstep(0.15, 0.85, l));',
+    /* viñeta */
+    '  c *= 1.0 - smoothstep(0.42, 0.95, length(d * vec2(uRes.x / uRes.y, 1.0)) ) * 0.32;',
+    /* grano de película */
+    '  float g = azar(vUv * uRes + fract(uTiempo * 7.13) * 91.0) - 0.5;',
+    '  c += g * uGrano * (1.0 - l * 0.6);',
+    '  gl_FragColor = vec4(clamp(c, 0.0, 1.0), 1.0);',
+    '}'].join('\n')
+};
+
+var calidad = null, calidadElegida = false, composer = null, pasoAO = null, pasoGrad = null, pasoBrillo = null;
+try { var guardada = localStorage.getItem('molino-calidad'); if (guardada) { calidad = guardada; calidadElegida = true; } } catch (e) {}
+var hayEfectos = !!(T.EffectComposer && render.capabilities.isWebGL2);
+if (!hayEfectos) calidad = 'baja';
+if (!calidad) calidad = esTactil ? 'media' : 'alta';
+
+function construirEfectos() {
+  if (composer) { composer.dispose && composer.dispose(); composer = null; }
+  pasoAO = pasoGrad = pasoBrillo = null;
+  if (!hayEfectos || calidad === 'baja') return;
+  var w = window.innerWidth, h = window.innerHeight, pr = render.getPixelRatio();
+  var rt = new T.WebGLRenderTarget(w * pr, h * pr, { type: T.HalfFloatType, samples: 4 });
+  composer = new T.EffectComposer(render, rt);
+  composer.addPass(new T.RenderPass(escena, camara));
+  if (calidad === 'alta') {
+    pasoAO = new T.GTAOPass(escena, camara, w, h);
+    pasoAO.updateGtaoMaterial({ radius: 2.2, distanceExponent: 1.3, thickness: 1.5, scale: 1.35, samples: 12, distanceFallOff: 1, screenSpaceRadius: false });
+    pasoAO.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, radiusExponent: 1, rings: 2, samples: 16 });
+    pasoAO.blendIntensity = 1.0;
+    /* el follaje con transparencia y el pasto no entran al cálculo, para evitar halos oscuros */
+    pasoAO.overrideVisibility = function () {
+      var cache = this._visibilityCache;
+      escena.traverse(function (o) {
+        cache.set(o, o.visible);
+        if (o.isPoints || o.isLine || o.isSprite || o.userData.sinAO) o.visible = false;
+      });
+    };
+    composer.addPass(pasoAO);
+  }
+  pasoBrillo = new T.UnrealBloomPass(new T.Vector2(w / 2, h / 2), 0.28, 0.55, 0.95);
+  composer.addPass(pasoBrillo);
+  composer.addPass(new T.OutputPass());
+  pasoGrad = new T.ShaderPass(GRADACION);
+  composer.addPass(pasoGrad);
+  composer.setPixelRatio(pr);
+  composer.setSize(w, h);
+}
+
+function aplicarCalidad(nueva, elegida) {
+  calidad = nueva;
+  if (elegida) { calidadElegida = true; try { localStorage.setItem('molino-calidad', nueva); } catch (e) {} }
+  var dpr = window.devicePixelRatio || 1;
+  render.setPixelRatio(Math.min(dpr, calidad === 'baja' ? 1 : (esTactil ? 1.5 : 2)));
+  render.shadowMap.type = calidad === 'baja' ? T.PCFShadowMap : T.PCFSoftShadowMap;
+  render.shadowMap.needsUpdate = true;
+  ajustar();
+  document.querySelectorAll('[data-calidad]').forEach(function (b) {
+    b.setAttribute('aria-pressed', b.dataset.calidad === calidad ? 'true' : 'false');
+  });
+}
+
 function ajustar() {
   var w = window.innerWidth, h = window.innerHeight;
   render.setSize(w, h, false);
   camara.aspect = w / h; camara.fov = w < h ? 74 : 62; camara.updateProjectionMatrix();
+  construirEfectos();
+  if (pasoGrad) pasoGrad.uniforms.uRes.value.set(w * render.getPixelRatio(), h * render.getPixelRatio());
 }
-window.addEventListener('resize', ajustar); ajustar();
+var esperaAjuste = 0;
+window.addEventListener('resize', function () { clearTimeout(esperaAjuste); esperaAjuste = setTimeout(ajustar, 150); });
+
+document.querySelectorAll('[data-calidad]').forEach(function (b) {
+  if (!hayEfectos && b.dataset.calidad !== 'baja') b.disabled = true;
+  b.addEventListener('click', function () { aplicarCalidad(b.dataset.calidad, true); });
+});
+aplicarCalidad(calidad, false);
+
+/* Si el equipo no da abasto, baja un nivel de calidad sola (solo si la persona no eligió una) */
+var medicion = { cuadros: 0, desde: 0 };
+function vigilarRendimiento(ahora) {
+  if (calidadElegida || calidad === 'baja' || !activo) { medicion.cuadros = 0; medicion.desde = 0; return; }
+  if (!medicion.desde) { medicion.desde = ahora; medicion.cuadros = 0; return; }
+  medicion.cuadros++;
+  var seg = (ahora - medicion.desde) / 1000;
+  if (seg >= 4) {
+    var fps = medicion.cuadros / seg;
+    if (fps < 24) aplicarCalidad(calidad === 'alta' ? 'media' : 'baja', false);
+    medicion.desde = ahora; medicion.cuadros = 0;
+  }
+}
 
 var reloj = new T.Clock(), tiempo = 0, ultimaRevision = 0, _p = new T.Vector3();
 function animar() {
@@ -1307,7 +1440,13 @@ function animar() {
   if (aguaCanal) aguaCanal.material.normalMap.offset.x = -tiempo * 0.2;
   for (var r = 0; r < aros.length; r++) aros[r].rotation.y = tiempo * 1.1 + r;
 
-  render.render(escena, camara);
+  vigilarRendimiento(performance.now());
+  if (composer) {
+    if (pasoGrad) pasoGrad.uniforms.uTiempo.value = tiempo;
+    composer.render(dt);
+  } else {
+    render.render(escena, camara);
+  }
 }
 document.body.classList.add('listo');
 animar();

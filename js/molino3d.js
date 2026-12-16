@@ -104,6 +104,8 @@ function azar(semilla) {
 }
 var rnd = azar(1896);
 var esTactil = window.matchMedia('(pointer: coarse)').matches;
+/* Modo cine (?cine): sin interfaz, la cámara la controla un guion externo para grabar videos */
+var CINE = /[?&]cine(&|=|$)/.test(location.search);
 var pocoMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* --------------------------------------------------------------------------
@@ -1320,6 +1322,7 @@ try { var guardada = localStorage.getItem('molino-calidad'); if (guardada) { cal
 var hayEfectos = !!(T.EffectComposer && render.capabilities.isWebGL2);
 if (!hayEfectos) calidad = 'baja';
 if (!calidad) calidad = esTactil ? 'media' : 'alta';
+if (CINE && hayEfectos) { calidad = 'alta'; calidadElegida = true; }
 
 function construirEfectos() {
   if (composer) { composer.dispose && composer.dispose(); composer = null; }
@@ -1397,23 +1400,8 @@ function vigilarRendimiento(ahora) {
 }
 
 var reloj = new T.Clock(), tiempo = 0, ultimaRevision = 0, _p = new T.Vector3();
-function animar() {
-  requestAnimationFrame(animar);
-  var dt = Math.min(0.05, reloj.getDelta());
-  if (document.hidden) return;
-  tiempo += dt;
-
-  if (activo) {
-    mover(dt);
-    camara.position.set(yo.x, yo.y, yo.z);
-    camara.rotation.set(yo.cabeceo, yo.giro, 0);
-    if (tiempo - ultimaRevision > 0.2) { ultimaRevision = tiempo; revisarFichas(); mezclar(tiempo); }
-  } else {
-    var a = 0.72 + (pocoMovimiento ? 0 : tiempo * 0.035);
-    camara.position.set(Math.sin(a) * 64, 23, Math.cos(a) * 64 + 6);
-    camara.lookAt(4, 13, 0);
-    yo.x = camara.position.x; yo.z = camara.position.z;
-  }
+/* Avanza todo lo que se mueve en la escena: sol, andarivel, engranajes, humo y agua */
+function simular(dt) {
   sol.target.position.set(yo.x, suelo(yo.x, yo.z), yo.z);
   sol.position.copy(sol.target.position).add(DIR_SOL);
 
@@ -1439,6 +1427,26 @@ function animar() {
   texMar.offset.x = tiempo * 0.021; texMar.offset.y = tiempo * 0.034;
   if (aguaCanal) aguaCanal.material.normalMap.offset.x = -tiempo * 0.2;
   for (var r = 0; r < aros.length; r++) aros[r].rotation.y = tiempo * 1.1 + r;
+}
+
+function animar() {
+  requestAnimationFrame(animar);
+  var dt = Math.min(0.05, reloj.getDelta());
+  if (document.hidden) return;
+  tiempo += dt;
+
+  if (activo) {
+    mover(dt);
+    camara.position.set(yo.x, yo.y, yo.z);
+    camara.rotation.set(yo.cabeceo, yo.giro, 0);
+    if (tiempo - ultimaRevision > 0.2) { ultimaRevision = tiempo; revisarFichas(); mezclar(tiempo); }
+  } else {
+    var a = 0.72 + (pocoMovimiento ? 0 : tiempo * 0.035);
+    camara.position.set(Math.sin(a) * 64, 23, Math.cos(a) * 64 + 6);
+    camara.lookAt(4, 13, 0);
+    yo.x = camara.position.x; yo.z = camara.position.z;
+  }
+  simular(dt);
 
   vigilarRendimiento(performance.now());
   if (composer) {
@@ -1449,6 +1457,38 @@ function animar() {
   }
 }
 document.body.classList.add('listo');
-animar();
+if (!CINE) {
+  animar();
+} else {
+  document.body.classList.add('modo-cine');
+  /* sin aros de información en los videos (aros y postes comparten material) */
+  escena.traverse(function (o) { if (o.isMesh && o.material === aros[0].material) o.visible = false; });
+  var _mira = new T.Vector3();
+  window.molinoCine = {
+    suelo: suelo,
+    fijarCarro: function (i, u) { carros[i].u = u; },
+    carro: function (i) { var q = carros[i].g.position; return [q.x, q.y, q.z]; },
+    /* Avanza dt segundos y dibuja un cuadro. o = { pos, mira, fov, seguir: { carro, desde, hacia } } */
+    cuadro: function (dt, o) {
+      tiempo += dt;
+      simular(dt);
+      var pos = o.pos, mira = o.mira;
+      if (o.seguir) {
+        var q = carros[o.seguir.carro].g.position, d = o.seguir.desde, h = o.seguir.hacia;
+        pos = [q.x + d[0], q.y + d[1], q.z + d[2]]; mira = [q.x + h[0], q.y + h[1], q.z + h[2]];
+      }
+      camara.position.set(pos[0], pos[1], pos[2]);
+      _mira.set(mira[0], mira[1], mira[2]);
+      camara.lookAt(_mira);
+      if (o.fov && o.fov !== camara.fov) { camara.fov = o.fov; camara.updateProjectionMatrix(); }
+      var fx = lerp(pos[0], mira[0], 0.35), fz = lerp(pos[2], mira[2], 0.35);
+      sol.target.position.set(fx, suelo(fx, fz), fz);
+      sol.position.copy(sol.target.position).add(DIR_SOL);
+      if (composer) { if (pasoGrad) pasoGrad.uniforms.uTiempo.value = tiempo; composer.render(dt); }
+      else render.render(escena, camara);
+      return true;
+    }
+  };
+}
 
 })();

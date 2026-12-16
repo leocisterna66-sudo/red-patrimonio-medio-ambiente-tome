@@ -321,3 +321,7 @@ button { font-family: inherit; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   .lienzo, .grano, .velo, .boton-entrar { transition: none; }
 }
+
+/* Modo cine: solo la escena, para grabar videos */
+.modo-cine .barra, .modo-cine .portada, .modo-cine .lugares, .modo-cine .palanca,
+.modo-cine .ficha, .modo-cine .ayuda, .modo-cine .grano { display: none !important; }
